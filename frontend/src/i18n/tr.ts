@@ -1,4 +1,5 @@
 export default {
+  'nav.collapse': 'Kenar çubuğunu daralt', 'nav.expand': 'Kenar çubuğunu genişlet', 'help.toggle_nav': 'Kenar çubuğunu daralt / genişlet',
   'nav.issues': 'İşler',
   'nav.account': 'Hesabım',
   'nav.logout': 'Çıkış yap',

@@ -1,4 +1,5 @@
 export default {
+  'nav.collapse': 'Seitenleiste einklappen', 'nav.expand': 'Seitenleiste ausklappen', 'help.toggle_nav': 'Seitenleiste ein-/ausklappen',
   'nav.issues': 'Tickets',
   'nav.account': 'Mein Konto',
   'nav.logout': 'Abmelden',

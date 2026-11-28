@@ -4,6 +4,14 @@ All notable changes are documented here. The project follows [Semantic Versionin
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-11-28
+
+### Added
+- The sidebar can be collapsed to an icon rail on desktop screens (button next to the logo or the `[` key); every entry shows its name as a tooltip, and the choice is remembered per browser. On phones the sidebar stays a drawer. "Classic Redmine" becomes a "…" icon that expands the sidebar with the list open.
+
+### Changed
+- The "new …" buttons have their own icons (ticket, contact, invoice, event, product) instead of a plain "+", so they stay distinguishable in the icon rail.
+
 ## [0.1.5] - 2026-11-28
 
 ### Added

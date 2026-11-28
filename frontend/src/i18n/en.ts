@@ -1,5 +1,6 @@
 export default {
   'app.title': 'Redmine',
+  'nav.collapse': 'Collapse sidebar', 'nav.expand': 'Expand sidebar', 'help.toggle_nav': 'Collapse / expand the sidebar',
   'nav.issues': 'Issues',
   'nav.account': 'My account',
   'nav.logout': 'Sign out',

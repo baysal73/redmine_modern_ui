@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LogOut, UserCog, FolderOpen, CalendarCheck, CalendarDays, ExternalLink, Keyboard, ListChecks, Package, Receipt, Search, Users, Menu, Moon, Plus, Smartphone, Sun, X } from 'lucide-vue-next';
+import { LogOut, UserCog, FolderOpen, CalendarCheck, CalendarDays, ExternalLink, Keyboard, ListChecks, Package, Receipt, Search, Users, CalendarPlus, FilePlus2, ListPlus, Menu, Moon, PackagePlus, UserPlus, MoreHorizontal, PanelLeftClose, PanelLeftOpen, Smartphone, Sun, X } from 'lucide-vue-next';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { readConfig } from './api/client';
@@ -23,6 +23,12 @@ const navOpen = ref(false);
 const logo = logoUrl(readConfig());
 const dark = ref(document.documentElement.dataset.theme === 'dark');
 const classicOpen = ref(readFlag('mui-classic-open'));
+// Desktop: the sidebar can shrink to an icon rail (remembered per browser); on phones it stays a drawer
+const collapsed = ref(readFlag('mui-nav-collapsed'));
+function toggleCollapsed() { collapsed.value = !collapsed.value; try { localStorage.setItem('mui-nav-collapsed', collapsed.value ? '1' : '0'); } catch { /* storage unavailable */ } }
+// "Classic Redmine" is a list of text links: in the rail, its icon opens the full sidebar with the list unfolded
+function openClassic() { collapsed.value = false; classicOpen.value = true; try { localStorage.setItem('mui-nav-collapsed', '0'); } catch { /* storage unavailable */ } }
+const tip = (label: string) => (collapsed.value ? label : undefined);
 function readFlag(k: string) { try { return localStorage.getItem(k) === '1'; } catch { return false; } }
 function onClassicToggle(e: Event) { try { localStorage.setItem('mui-classic-open', (e.target as HTMLDetailsElement).open ? '1' : '0'); } catch { /* storage unavailable */ } }
 const classicUrl = `${config.root}/my/page`;
@@ -70,6 +76,7 @@ function onKey(e: KeyboardEvent) {
   }
   if (e.key === 'c') { e.preventDefault(); ui.quickCreate = true; }
   else if (e.key === '?') { e.preventDefault(); ui.help = true; }
+  else if (e.key === '[') { e.preventDefault(); toggleCollapsed(); }
   else if (e.key === 'g') { chord = true; chordTimer = window.setTimeout(() => { chord = false; }, 1200); }
 }
 onMounted(() => { window.addEventListener('keydown', onKey); loadMeta().catch(() => {}); });
@@ -78,35 +85,39 @@ onUnmounted(() => window.removeEventListener('keydown', onKey));
 
 <template>
   <a class="skip-link" href="#main">{{ t('a11y.skip') }}</a>
-  <div class="shell">
+  <div class="shell" :class="{ collapsed }">
     <button class="mobile-menu icon-btn" :aria-label="t('nav.menu')" @click="navOpen = true"><Menu :size="18" /></button>
     <div v-if="navOpen" class="scrim" @click="navOpen = false" />
     <aside class="sidebar" :class="{ open: navOpen }" :aria-label="t('nav.menu')">
-      <div class="flex items-center justify-between px-3 pb-4 pt-2">
+      <div class="sidebar-head">
         <router-link to="/home" class="brand"><img v-if="logo" :src="logo" :alt="t('app.title')" class="brand-logo"><template v-else>{{ t('app.title') }}</template></router-link>
-        <button class="icon-btn md:hidden" :aria-label="t('detail.close')" @click="navOpen = false"><X :size="16" /></button>
+        <button class="icon-btn collapse-btn" :title="`${t(collapsed ? 'nav.expand' : 'nav.collapse')} ([)`" :aria-label="t(collapsed ? 'nav.expand' : 'nav.collapse')" :aria-expanded="!collapsed" @click="toggleCollapsed">
+          <component :is="collapsed ? PanelLeftOpen : PanelLeftClose" :size="17" />
+        </button>
+        <button class="icon-btn drawer-close" :aria-label="t('detail.close')" @click="navOpen = false"><X :size="16" /></button>
       </div>
-      <button class="btn primary mx-2 mb-2 flex items-center justify-start gap-2" @click="ui.quickCreate = true">
-        <Plus :size="16" /> {{ t('create.button') }} <kbd class="ml-auto">c</kbd>
+      <button class="btn primary create-btn mx-2 mb-2 flex items-center justify-start gap-2" :title="tip(`${t('create.button')} (c)`)" @click="ui.quickCreate = true">
+        <ListPlus :size="16" /> <span class="nav-label">{{ t('create.button') }}</span> <kbd class="ml-auto nav-label">c</kbd>
       </button>
-      <router-link v-if="store.meta?.features?.contacts_add" :to="{ path: '/contacts', query: { new: '1' } }" class="btn primary mx-2 mb-2 flex items-center justify-start gap-2">
-        <Plus :size="16" /> {{ t('ct.new') }}
+      <router-link v-if="store.meta?.features?.contacts_add" :to="{ path: '/contacts', query: { new: '1' } }" class="btn primary create-btn mx-2 mb-2 flex items-center justify-start gap-2" :title="tip(t('ct.new'))" :aria-label="collapsed ? t('ct.new') : undefined">
+        <UserPlus :size="16" /> <span class="nav-label">{{ t('ct.new') }}</span>
       </router-link>
-      <router-link v-if="store.meta?.features?.invoices_add" :to="{ path: '/invoices', query: { new: '1' } }" class="btn primary mx-2 mb-2 flex items-center justify-start gap-2">
-        <Plus :size="16" /> {{ t('inv.new') }}
+      <router-link v-if="store.meta?.features?.invoices_add" :to="{ path: '/invoices', query: { new: '1' } }" class="btn primary create-btn mx-2 mb-2 flex items-center justify-start gap-2" :title="tip(t('inv.new'))" :aria-label="collapsed ? t('inv.new') : undefined">
+        <FilePlus2 :size="16" /> <span class="nav-label">{{ t('inv.new') }}</span>
       </router-link>
-      <router-link v-if="store.meta?.features?.calendar_add" :to="{ path: '/calendar', query: { new: '1' } }" class="btn primary mx-2 mb-2 flex items-center justify-start gap-2">
-        <Plus :size="16" /> {{ t('cal.new') }}
+      <router-link v-if="store.meta?.features?.calendar_add" :to="{ path: '/calendar', query: { new: '1' } }" class="btn primary create-btn mx-2 mb-2 flex items-center justify-start gap-2" :title="tip(t('cal.new'))" :aria-label="collapsed ? t('cal.new') : undefined">
+        <CalendarPlus :size="16" /> <span class="nav-label">{{ t('cal.new') }}</span>
       </router-link>
-      <router-link v-if="store.meta?.features?.products_add" :to="{ path: '/products', query: { new: '1' } }" class="btn primary mx-2 mb-2 flex items-center justify-start gap-2">
-        <Plus :size="16" /> {{ t('pr.new') }}
+      <router-link v-if="store.meta?.features?.products_add" :to="{ path: '/products', query: { new: '1' } }" class="btn primary create-btn mx-2 mb-2 flex items-center justify-start gap-2" :title="tip(t('pr.new'))" :aria-label="collapsed ? t('pr.new') : undefined">
+        <PackagePlus :size="16" /> <span class="nav-label">{{ t('pr.new') }}</span>
       </router-link>
       <div class="mb-1" />
       <nav class="flex flex-col gap-0.5 px-2" aria-label="Main">
-        <router-link v-for="n in nav" :key="n.to" :to="n.to" class="nav-item" :class="{ active: isActive(n.to) }">
-          <component :is="n.icon" :size="17" aria-hidden="true" /> {{ t(n.label) }}
+        <router-link v-for="n in nav" :key="n.to" :to="n.to" class="nav-item" :class="{ active: isActive(n.to) }" :title="tip(t(n.label))" :aria-label="collapsed ? t(n.label) : undefined">
+          <component :is="n.icon" :size="17" aria-hidden="true" /> <span class="nav-label">{{ t(n.label) }}</span>
         </router-link>
       </nav>
+      <button v-if="collapsed && store.meta?.classic_menu?.length" class="nav-item rail-only mt-4 mx-2" :title="t('nav.more')" :aria-label="t('nav.more')" @click="openClassic"><MoreHorizontal :size="17" /></button>
       <details v-if="store.meta?.classic_menu?.length" class="classic-menu mt-4 px-2" :open="classicOpen" @toggle="onClassicToggle">
         <summary class="nav-heading">{{ t('nav.more') }}</summary>
         <nav class="flex flex-col gap-0.5" :aria-label="t('nav.more')">
@@ -121,13 +132,13 @@ onUnmounted(() => window.removeEventListener('keydown', onKey));
           <button class="icon-btn" :title="`${t('nav.help')} (?)`" :aria-label="t('nav.help')" @click="ui.help = true"><Keyboard :size="16" /></button>
           <button class="icon-btn" :title="t('nav.theme')" :aria-label="t('nav.theme')" @click="flipTheme"><component :is="dark ? Sun : Moon" :size="16" /></button>
         </div>
-        <button v-if="!pwa.installed && (pwa.canPrompt || pwa.iosHint)" class="nav-item" @click="onInstall"><Smartphone :size="17" /> {{ t('pwa.install') }}</button>
-        <p v-if="installHint" class="install-hint">{{ t('pwa.ios_hint') }}</p>
-        <a v-if="user?.admin" class="nav-item classic-switch" :href="classicUrl"><ExternalLink :size="17" /> {{ t('nav.classic') }}</a>
-        <div v-if="user" class="foot-user"><Avatar :name="user.name" :size="26" /> <span class="truncate">{{ user.name }}</span></div>
+        <button v-if="!pwa.installed && (pwa.canPrompt || pwa.iosHint)" class="nav-item" :title="tip(t('pwa.install'))" :aria-label="t('pwa.install')" @click="onInstall"><Smartphone :size="17" /> <span class="nav-label">{{ t('pwa.install') }}</span></button>
+        <p v-if="installHint && !collapsed" class="install-hint">{{ t('pwa.ios_hint') }}</p>
+        <a v-if="user?.admin" class="nav-item classic-switch" :href="classicUrl" :title="tip(t('nav.classic'))" :aria-label="t('nav.classic')"><ExternalLink :size="17" /> <span class="nav-label">{{ t('nav.classic') }}</span></a>
+        <div v-if="user" class="foot-user" :title="tip(user.name)"><Avatar :name="user.name" :size="26" /> <span class="truncate nav-label">{{ user.name }}</span></div>
         <div class="foot-row">
-          <a class="nav-item" :href="`${config.root}/my/account`"><UserCog :size="16" /> {{ t('nav.account') }}</a>
-          <button class="nav-item" @click="logout"><LogOut :size="16" /> {{ t('nav.logout') }}</button>
+          <a class="nav-item" :href="`${config.root}/my/account`" :title="tip(t('nav.account'))" :aria-label="t('nav.account')"><UserCog :size="16" /> <span class="nav-label">{{ t('nav.account') }}</span></a>
+          <button class="nav-item" :title="tip(t('nav.logout'))" :aria-label="t('nav.logout')" @click="logout"><LogOut :size="16" /> <span class="nav-label">{{ t('nav.logout') }}</span></button>
         </div>
       </div>
     </aside>
