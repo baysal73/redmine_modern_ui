@@ -185,6 +185,7 @@ export default {
   'home.subtitle': 'Das braucht heute Ihre Aufmerksamkeit.',
   'home.overdue': 'Überfällig', 'home.due_soon': 'Fällig in den nächsten 7 Tagen', 'home.undated': 'Ohne Fälligkeit', 'home.recent': 'Zuletzt aktualisiert',
   'home.assigned_open': 'Offen, mir zugewiesen', 'home.nothing': 'Nichts offen – sehr gut.', 'home.show_all': 'Alle anzeigen',
+  'pwa.install': 'App installieren', 'pwa.ios_hint': "Auf iPhone / iPad: in Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.",
   'home.customize': "Anpassen",
   'home.done': "Fertig",
   'home.reset': "Standard wiederherstellen",

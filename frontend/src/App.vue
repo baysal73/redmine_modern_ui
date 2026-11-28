@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LogOut, UserCog, FolderOpen, CalendarCheck, CalendarDays, ExternalLink, Keyboard, ListChecks, Package, Receipt, Search, Users, Menu, Moon, Plus, Sun, X } from 'lucide-vue-next';
+import { LogOut, UserCog, FolderOpen, CalendarCheck, CalendarDays, ExternalLink, Keyboard, ListChecks, Package, Receipt, Search, Users, Menu, Moon, Plus, Smartphone, Sun, X } from 'lucide-vue-next';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { readConfig } from './api/client';
@@ -14,6 +14,7 @@ import { toggleTheme } from './lib/theme';
 import { dismiss, toasts } from './lib/toast';
 import { hasUndo, undoLast } from './lib/undo';
 import { ui } from './lib/ui';
+import { installApp, pwa } from './lib/pwa';
 
 const config = readConfig();
 const router = useRouter();
@@ -35,6 +36,9 @@ function logout() {
   form.appendChild(tok); document.body.appendChild(form); form.submit();
 }
 const user = computed(() => store.meta?.user);
+// "Install app": the browser's dialog where there is one, otherwise (iPhone / iPad) a short how-to
+const installHint = ref(false);
+async function onInstall() { if (!(await installApp())) installHint.value = !installHint.value; }
 
 const nav = computed(() => [
   { to: '/home', label: 'nav.home', icon: CalendarCheck },
@@ -117,6 +121,8 @@ onUnmounted(() => window.removeEventListener('keydown', onKey));
           <button class="icon-btn" :title="`${t('nav.help')} (?)`" :aria-label="t('nav.help')" @click="ui.help = true"><Keyboard :size="16" /></button>
           <button class="icon-btn" :title="t('nav.theme')" :aria-label="t('nav.theme')" @click="flipTheme"><component :is="dark ? Sun : Moon" :size="16" /></button>
         </div>
+        <button v-if="!pwa.installed && (pwa.canPrompt || pwa.iosHint)" class="nav-item" @click="onInstall"><Smartphone :size="17" /> {{ t('pwa.install') }}</button>
+        <p v-if="installHint" class="install-hint">{{ t('pwa.ios_hint') }}</p>
         <a v-if="user?.admin" class="nav-item classic-switch" :href="classicUrl"><ExternalLink :size="17" /> {{ t('nav.classic') }}</a>
         <div v-if="user" class="foot-user"><Avatar :name="user.name" :size="26" /> <span class="truncate">{{ user.name }}</span></div>
         <div class="foot-row">

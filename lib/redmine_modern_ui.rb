@@ -4,7 +4,7 @@ require_relative 'redmine_modern_ui/calendar_backend'
 require_relative 'redmine_modern_ui/saved_filters'
 
 module RedmineModernUi
-  VERSION = '0.1.4'
+  VERSION = '0.1.5'
 
   DEFAULTS = {
     'redirect_after_login' => '1', # send users to the new UI after login
@@ -13,7 +13,9 @@ module RedmineModernUi
     'brand_primary' => '',         # company colours (hex); empty = built-in colours
     'brand_gold' => '',
     'brand_grey' => '',
-    'logo_data' => ''              # data URI of the uploaded logo
+    'logo_data' => '',             # data URI of the uploaded logo
+    'app_name' => '',              # name of the installed web app (PWA); empty = Redmine's application title
+    'app_icon_data' => ''          # data URI (PNG, 512 x 512) of the app icon; empty = built-in icon
   }.freeze
 
   module_function
@@ -55,6 +57,7 @@ module RedmineModernUi
   HEX = /\A#[0-9a-f]{6}\z/i
   LOGO = %r{\Adata:image/(?:png|jpeg|gif|webp|svg\+xml);base64,[A-Za-z0-9+/=]+\z}
   LOGO_MAX = 600_000
+  APP_ICON = %r{\Adata:image/png;base64,[A-Za-z0-9+/=]+\z}
 
   def brand_color(key)
     v = settings[key].to_s.strip
@@ -65,6 +68,16 @@ module RedmineModernUi
   def logo_data
     v = settings['logo_data'].to_s.strip
     v.size <= LOGO_MAX && v.match?(LOGO) ? v : nil
+  end
+
+  # Name and icon of the installable web app (manifest, home screen)
+  def app_name
+    settings['app_name'].to_s.strip.presence&.slice(0, 45) || Setting.app_title.to_s.strip.presence || 'Redmine'
+  end
+
+  def app_icon_data
+    v = settings['app_icon_data'].to_s.strip
+    v.size <= LOGO_MAX && v.match?(APP_ICON) ? v : nil
   end
 
   def brand

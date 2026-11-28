@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="<%= @config[:csrf] %>">
   <title><%= l(:modern_ui_app_title) %></title>
+  <% app_base = "#{Redmine::Utils.relative_url_root}/#{RedmineModernUi.base_path}" %>
+  <link rel="manifest" href="<%= app_base %>/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="<%= app_base %>/icon/apple">
+  <meta name="theme-color" content="<%= RedmineModernUi.brand_color('brand_primary') || '#4452c8' %>">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="<%= RedmineModernUi.app_name %>">
   <%= stylesheet_link_tag 'app', plugin: 'redmine_modern_ui', media: 'all' %>
 </head>
 <body>

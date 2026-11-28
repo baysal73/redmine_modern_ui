@@ -186,6 +186,7 @@ export default {
   'home.subtitle': 'Here is what needs your attention.',
   'home.overdue': 'Overdue', 'home.due_soon': 'Due in the next 7 days', 'home.undated': 'No due date', 'home.recent': 'Recently updated',
   'home.assigned_open': 'Open, assigned to me', 'home.nothing': 'Nothing here – nice.', 'home.show_all': 'Show all',
+  'pwa.install': 'Install app', 'pwa.ios_hint': "On iPhone / iPad: tap Share in Safari, then “Add to Home Screen”.",
   'home.customize': "Customize",
   'home.done': "Done",
   'home.reset': "Reset to default",

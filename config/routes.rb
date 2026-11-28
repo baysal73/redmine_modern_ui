@@ -5,6 +5,10 @@ base = RedmineModernUi.base_path
 get base, to: 'modern_ui#index', as: :modern_ui
 get "#{base}/api/me", to: 'modern_ui#me'
 get "#{base}/api/logo", to: 'modern_ui#logo'
+# installable web app (public: the browser loads these without the session)
+get "#{base}/manifest.webmanifest", to: 'modern_ui_pwa#manifest', format: false
+get "#{base}/sw.js", to: 'modern_ui_pwa#service_worker', format: false
+get "#{base}/icon/:variant", to: 'modern_ui_pwa#icon', format: false, constraints: { variant: /192|512|maskable|apple/ }
 scope "#{base}/api", module: 'modern_ui/api', as: 'modern_ui_api' do
   get 'meta', to: 'meta#show'
   get 'home', to: 'home#show'

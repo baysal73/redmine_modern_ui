@@ -4,6 +4,13 @@ All notable changes are documented here. The project follows [Semantic Versionin
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-11-28
+
+### Added
+- The new UI can be installed as a web app (PWA) on phones, tablets and desktops: web app manifest (`/app/manifest.webmanifest`, start and scope `/app/`, standalone display, theme colour from the brand colour, shortcuts to tickets and calendar), built-in app icons (`/app/icon/{192,512,maskable,apple}`) and a service worker (`/app/sw.js`). The service worker deliberately caches nothing – every page and API call goes to the server as before; only when the device is offline it shows a short notice instead of the browser's error page. These three resources hold no user data and load without sign-in.
+- "Install app" button in the sidebar where the browser offers installation (Chrome, Edge, Android); on iPhone / iPad it explains *Share → Add to Home Screen*.
+- Plugin settings "App name" (name under the icon, defaults to the Redmine title) and "App icon" (uploaded image, cropped square to 512 × 512 PNG in the browser).
+
 ## [0.1.4] - 2026-11-27
 
 ### Added

@@ -185,6 +185,7 @@ export default {
   'home.subtitle': 'İlgilenmeniz gerekenler burada.',
   'home.overdue': 'Gecikmiş', 'home.due_soon': 'Önümüzdeki 7 gün içinde', 'home.undated': 'Bitiş tarihi yok', 'home.recent': 'Son güncellenenler',
   'home.assigned_open': 'Açık, bana atanan', 'home.nothing': 'Burada bir şey yok – harika.', 'home.show_all': 'Tümünü göster',
+  'pwa.install': 'Uygulamayı yükle', 'pwa.ios_hint': "iPhone / iPad’de: Safari’de “Paylaş”a, ardından “Ana Ekrana Ekle”ye dokunun.",
   'home.customize': "Özelleştir",
   'home.done': "Tamam",
   'home.reset': "Varsayılana dön",

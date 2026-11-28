@@ -11,12 +11,14 @@ import CalendarView from './views/CalendarView.vue';
 import IssueListView from './views/IssueListView.vue';
 import { applyTheme } from './lib/theme';
 import { applyBrand } from './lib/brand';
+import { setupPwa } from './lib/pwa';
 import './tailwind.css';
 import './styles.css';
 
 const config = readConfig();
 applyTheme();
 applyBrand(config);
+setupPwa(config.base);
 const router = createRouter({
   history: createWebHistory(`${config.base}/`),
   routes: [

@@ -51,6 +51,27 @@
     <a href="#" id="mui_logo_remove"><%= l(:modern_ui_setting_logo_remove) %></a>
   </p>
 </fieldset>
+<fieldset class="box tabular">
+  <legend>PWA</legend>
+  <p>
+    <label for="settings_app_name"><%= l(:modern_ui_setting_app_name) %></label>
+    <%= text_field_tag 'settings[app_name]', @settings['app_name'], size: 30, maxlength: 45, placeholder: Setting.app_title %>
+    <em class="info"><%= l(:modern_ui_setting_app_name_info) %></em>
+  </p>
+  <p>
+    <label for="mui_icon_file"><%= l(:modern_ui_setting_app_icon) %></label>
+    <%= hidden_field_tag 'settings[app_icon_data]', RedmineModernUi.app_icon_data.to_s, id: 'settings_app_icon_data' %>
+    <input type="file" id="mui_icon_file" accept="image/png,image/jpeg,image/webp">
+    <span id="mui_icon_error" class="icon-warning" style="display:none"><%= l(:modern_ui_setting_app_icon_error) %></span>
+    <em class="info"><%= l(:modern_ui_setting_app_icon_info) %></em>
+  </p>
+  <p>
+    <label><%= l(:modern_ui_setting_app_icon_current) %></label>
+    <img id="mui_icon_img" src="<%= RedmineModernUi.app_icon_data || "#{Redmine::Utils.relative_url_root}/#{RedmineModernUi.base_path}/icon/512" %>"
+         data-default="<%= "#{Redmine::Utils.relative_url_root}/#{RedmineModernUi.base_path}/icon/512" %>" alt="" style="width: 64px; height: 64px; border-radius: 14px">
+    <a href="#" id="mui_icon_remove" style="<%= 'display:none' unless RedmineModernUi.app_icon_data %>"><%= l(:modern_ui_setting_app_icon_remove) %></a>
+  </p>
+</fieldset>
 <%= javascript_tag do %>
   (function () {
     document.querySelectorAll('[data-color-picker]').forEach(function (picker) {
@@ -67,6 +88,28 @@
       var r = new FileReader();
       r.onload = function () { hidden.value = r.result; img.src = r.result; box.style.display = ''; };
       r.readAsDataURL(f);
+    });
+    // app icon: cropped to a square in the browser and stored as a 512 x 512 PNG
+    var iconFile = document.getElementById('mui_icon_file'), iconHidden = document.getElementById('settings_app_icon_data');
+    var iconImg = document.getElementById('mui_icon_img'), iconErr = document.getElementById('mui_icon_error'), iconRemove = document.getElementById('mui_icon_remove');
+    iconFile.addEventListener('change', function () {
+      iconErr.style.display = 'none';
+      var f = iconFile.files[0]; if (!f) return;
+      var url = URL.createObjectURL(f), pic = new Image();
+      pic.onload = function () {
+        var side = Math.min(pic.naturalWidth, pic.naturalHeight), c = document.createElement('canvas');
+        c.width = c.height = 512;
+        c.getContext('2d').drawImage(pic, (pic.naturalWidth - side) / 2, (pic.naturalHeight - side) / 2, side, side, 0, 0, 512, 512);
+        URL.revokeObjectURL(url);
+        var data = c.toDataURL('image/png');
+        if (data.length > 600000) { iconErr.style.display = ''; iconFile.value = ''; return; }
+        iconHidden.value = data; iconImg.src = data; iconRemove.style.display = '';
+      };
+      pic.onerror = function () { iconErr.style.display = ''; iconFile.value = ''; URL.revokeObjectURL(url); };
+      pic.src = url;
+    });
+    iconRemove.addEventListener('click', function (e) {
+      e.preventDefault(); iconHidden.value = ''; iconFile.value = ''; iconImg.src = iconImg.dataset.default; iconRemove.style.display = 'none';
     });
     document.getElementById('mui_logo_remove').addEventListener('click', function (e) {
       e.preventDefault(); hidden.value = ''; file.value = ''; box.style.display = 'none';
