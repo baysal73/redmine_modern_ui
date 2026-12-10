@@ -4,6 +4,7 @@ export default {
   'nav.issues': 'Issues',
   'nav.account': 'My account',
   'nav.logout': 'Sign out',
+  'nav.project': 'Project', 'nav.all_projects': 'All projects',
   'nav.classic': 'Classic view',
   'nav.theme': 'Toggle dark mode',
   'filter.search': 'Search issues…',

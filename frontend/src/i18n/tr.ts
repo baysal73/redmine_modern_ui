@@ -3,6 +3,7 @@ export default {
   'nav.issues': 'İşler',
   'nav.account': 'Hesabım',
   'nav.logout': 'Çıkış yap',
+  'nav.project': 'Proje', 'nav.all_projects': 'Tüm projeler',
   'nav.classic': 'Klasik görünüm',
   'nav.theme': 'Koyu modu aç/kapat',
   'filter.search': 'İşlerde ara…',

@@ -164,6 +164,9 @@ main:focus { outline: none; }
 .nav-item:hover { background: var(--hover); text-decoration: none; }
 .nav-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .nav-item.muted-item { color: var(--muted); font-size: 0.9rem; }
+.project-switch { display: flex; align-items: center; gap: 8px; padding: 0 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; color: var(--muted); }
+.project-switch select { flex: 1; min-width: 0; font: inherit; color: var(--fg); background: transparent; border: 0; outline: 0; padding: 7px 0; cursor: pointer; }
+.shell.collapsed .project-switch { display: none; }
 .nav-heading { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 10px 6px; }
 .sidebar-foot { position: sticky; bottom: 0; margin-top: auto; background: var(--surface); border-top: 1px solid var(--border); padding: 8px 8px 10px; display: flex; flex-direction: column; gap: 4px; }
 .sidebar-foot .foot-icons { display: flex; gap: 4px; }

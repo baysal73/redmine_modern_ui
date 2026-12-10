@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LogOut, UserCog, FolderOpen, CalendarCheck, CalendarDays, ExternalLink, Keyboard, ListChecks, Package, Receipt, Search, Users, CalendarPlus, FilePlus2, ListPlus, Menu, Moon, PackagePlus, UserPlus, MoreHorizontal, PanelLeftClose, PanelLeftOpen, Smartphone, Sun, X } from 'lucide-vue-next';
+import { Briefcase, LogOut, UserCog, FolderOpen, CalendarCheck, CalendarDays, ExternalLink, Keyboard, ListChecks, Package, Receipt, Search, Users, CalendarPlus, FilePlus2, ListPlus, Menu, Moon, PackagePlus, UserPlus, MoreHorizontal, PanelLeftClose, PanelLeftOpen, Smartphone, Sun, X } from 'lucide-vue-next';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { readConfig } from './api/client';
@@ -42,6 +42,17 @@ function logout() {
   form.appendChild(tok); document.body.appendChild(form); form.submit();
 }
 const user = computed(() => store.meta?.user);
+// Project switcher (admins): jumps to the issue list of the chosen project; "all projects" clears the filter
+const projectChoices = computed(() => {
+  const ps = store.meta?.projects ?? [];
+  const depth = (p: (typeof ps)[number]): number => { let d = 0; let cur: typeof p | undefined = p; while (cur?.parent_id && d < 10) { d++; cur = ps.find((x) => x.id === cur!.parent_id); } return d; };
+  return ps.map((p) => ({ id: p.identifier, label: `${'\u00a0\u00a0'.repeat(depth(p))}${p.name}` }));
+});
+const currentProject = computed(() => (typeof route.query.project === 'string' ? route.query.project : ''));
+function switchProject(e: Event) {
+  const id = (e.target as HTMLSelectElement).value;
+  router.push({ name: 'issues', query: id ? { project: id } : {} });
+}
 // "Install app": the browser's dialog where there is one, otherwise (iPhone / iPad) a short how-to
 const installHint = ref(false);
 async function onInstall() { if (!(await installApp())) installHint.value = !installHint.value; }
@@ -111,6 +122,13 @@ onUnmounted(() => window.removeEventListener('keydown', onKey));
       <router-link v-if="store.meta?.features?.products_add" :to="{ path: '/products', query: { new: '1' } }" class="btn primary create-btn mx-2 mb-2 flex items-center justify-start gap-2" :title="tip(t('pr.new'))" :aria-label="collapsed ? t('pr.new') : undefined">
         <PackagePlus :size="16" /> <span class="nav-label">{{ t('pr.new') }}</span>
       </router-link>
+      <label v-if="user?.admin && projectChoices.length" class="project-switch mx-2 mb-2">
+        <Briefcase :size="16" aria-hidden="true" />
+        <select class="nav-label" :value="currentProject" :aria-label="t('nav.project')" :title="t('nav.project')" @change="switchProject">
+          <option value="">{{ t('nav.all_projects') }}</option>
+          <option v-for="p in projectChoices" :key="p.id" :value="p.id">{{ p.label }}</option>
+        </select>
+      </label>
       <div class="mb-1" />
       <nav class="flex flex-col gap-0.5 px-2" aria-label="Main">
         <router-link v-for="n in nav" :key="n.to" :to="n.to" class="nav-item" :class="{ active: isActive(n.to) }" :title="tip(t(n.label))" :aria-label="collapsed ? t(n.label) : undefined">

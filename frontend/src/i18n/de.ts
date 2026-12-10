@@ -3,6 +3,7 @@ export default {
   'nav.issues': 'Tickets',
   'nav.account': 'Mein Konto',
   'nav.logout': 'Abmelden',
+  'nav.project': 'Projekt', 'nav.all_projects': 'Alle Projekte',
   'nav.classic': 'Klassische Ansicht',
   'nav.theme': 'Dunkelmodus umschalten',
   'filter.search': 'Tickets durchsuchen…',
