@@ -38,7 +38,7 @@ from Redmine; the plugin only adds a new front end under `/app`.
 
 ## Features
 
-- **Start page "My week"** – overdue, due soon, without due date and recently updated issues at a glance.
+- **Start page "My week"** – a configurable dashboard: overdue, due soon, without due date, recently updated, saved views and (with an events plugin) calendar widgets; add, reorder and resize them. The layout follows the user to every device.
 - **Sidebar navigation** with links to everything the new UI does not replace yet. The links come from Redmine's own
   menus, so pages added by other plugins show up as well.
 - **Issue table** – filters (project, status, tracker, priority, assignee, search), sortable columns, column chooser,
@@ -47,8 +47,10 @@ from Redmine; the plugin only adds a new front end under `/app`.
   (including private ones).
 - **In-place editing** – click any field the user may change (role and workflow aware, incl. custom fields), click away to save.
 - **Quick create** – a small dialog (`c`) with the essentials, more fields on demand.
-- **Filter chips**, grouping, saved views (per browser) and **bulk edit** for selected issues;
-- Dark mode, responsive layout, keyboard shortcuts (press `?`), accessible dialogs.
+- **Filter chips**, "More filters" with every filter Redmine knows, grouping, saved views (stored in the user's account as private Redmine queries) and **bulk edit** for selected issues;
+- Dark mode, responsive layout, collapsible sidebar (icon rail, key `[`), keyboard shortcuts (press `?`), accessible dialogs.
+- **Installable as a web app (PWA)** on phones, tablets and desktops; the service worker caches nothing.
+- Modern sign-in page and company branding (logo, colours, app name and icon) in the plugin settings.
 - **German, English and Turkish** – follows the user's Redmine language. Easy to extend.
 - Optional **redirect after login** to the new UI (admin switch, opt-out per user under *My account*).
 - Links in both directions: *New interface* in the classic menu, *Classic view* in the new UI.
@@ -115,6 +117,9 @@ and restart the container. Redmine in production mode caches assets, so restart 
 |---|---|---|
 | Redirect to the new interface after login | on | Users may opt out under *My account* (stored in their user preferences). A `back_url` (deep link) always wins. |
 | Path of the new interface | `app` | Needs a Redmine restart. |
+| Modern sign-in page | on | Styling only; Redmine's own form stays. |
+| Branding, app name, app icon | empty | Company logo, three colours, name and icon for the installed web app. Empty = built-in defaults. |
+| Statuses counted as done | empty | Treat statuses as finished that Redmine does not flag as closed. |
 
 ## How it works
 
@@ -150,7 +155,7 @@ Front end sources: `frontend/` (Vue 3, TypeScript, Vite, Tailwind CSS, Lucide ic
 
 ## Roadmap
 
-Gantt chart with drag & drop, time tracking, documents/files, notifications.
+Gantt chart with drag & drop, time tracking, notifications.
 The structure (one API controller and one Vue view per module) is prepared for them.
 
 ## License

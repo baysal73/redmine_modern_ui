@@ -37,9 +37,6 @@ All notable changes are documented here. The project follows [Semantic Versionin
 
 ## [0.1.1] - 2026-11-26
 
-### Fixed
-- After signing in from the plain address (`/`, `/home`, `/my/page`, also as a full URL in `back_url`) users landed in classic Redmine; those addresses no longer override the start page. Deep links such as `/issues/49` are still honoured.
-
 ### Added
 - Modern sign-in page (sign-in, lost password, register): card layout, light/dark, phones, company logo and colours; styling only, Redmine's own form stays. Can be switched off in the plugin settings (`modern_login`).
 - Turkish greeting on the home screen: "Selamünaleyküm" (morning) and "Hayırlı akşamlar" (evening).
@@ -51,8 +48,6 @@ All notable changes are documented here. The project follows [Semantic Versionin
 - Documents (when the DMSF plugin is installed; "Dosyalar" in Turkish): browse projects, folders and files, upload by button or drag and drop (a file with an existing name becomes a new version), new folder, rename, move to trash with undo, version list with downloads (`g d`, Ctrl+K). DMSF's own permissions, locks, folder rights and trash apply; downloads and previews still go through DMSF (`/app/api/documents`). Not included: links, workflows, approvals, e-mailing files, restore from the trash.
 - Calendar (when a compatible events plugin with Google Calendar sync is installed, found automatically): month and list view with events and dated tickets, search, category and "mine" filters, create / edit / delete events in a dialog (`g c`, sidebar button, Ctrl+K). Permissions and the Google Calendar sync stay in that plugin; administrators get a "Sync with Google" button (`/app/api/calendar`). Dragging events is still classic-only.
 - Branding in the plugin settings: upload a company logo (shown in the sidebar) and set three company colours (main, accent, grey). Empty = built-in colours.
-
-### Added
 - Ctrl/⌘ + K search over issues, contacts, invoices and projects (type `#123` to open an issue by number), with quick navigation when the box is empty. The classic "People" menu entry is hidden when Contacts is shown.
 - Products (when the RedmineUP Products plugin is installed): "Add product" list when creating an invoice and for existing invoices (name, price, quantity 1 like the classic form); list with search, status/category filters; detail panel with click-to-edit fields, create and delete (a product used on orders or invoices cannot be deleted). Permissions (`view/add/edit/delete_products`) come from the plugin; the classic "Products" menu entry is hidden; also in Ctrl+K and `g p` (`/app/api/products`). Picture and bundle contents stay classic-only.
 - "New contact" and "New invoice" buttons under "New issue" in the sidebar (only for users who may add them).
@@ -77,6 +72,7 @@ All notable changes are documented here. The project follows [Semantic Versionin
 - New visual design based on Tailwind CSS (build time only) and Lucide icons.
 
 ### Fixed
+- After signing in from the plain address (`/`, `/home`, `/my/page`, also as a full URL in `back_url`) users landed in classic Redmine; those addresses no longer override the start page. Deep links such as `/issues/49` are still honoured.
 - Custom field values were rendered as raw objects for multi-user fields.
 - Redmine links in texts (e.g. `r2`) caused errors inside the namespaced API.
 - Rendered HTML is sanitized once more on the server (formatter plugins may let tags like `<iframe>` through).
